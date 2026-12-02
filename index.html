@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>육십간지 퍼스널 센트 아카이브</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #faf7f2;
+            color: #2d3436;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-avatar {
+            animation: float 3.5s ease-in-out infinite;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 md:p-10">
+
+    <!-- 메인 컨테이너 -->
+    <main class="w-full max-w-2xl glass-card rounded-3xl shadow-xl overflow-hidden border border-stone-200/60">
+        
+        <!-- 상단 헤더 영역 -->
+        <header class="bg-gradient-to-br from-stone-800 via-stone-700 to-stone-900 text-white p-8 sm:p-10 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                <svg viewBox="0 0 100 100" class="w-full h-full object-cover">
+                    <circle cx="20" cy="20" r="15" fill="white"/>
+                    <circle cx="80" cy="70" r="25" fill="white"/>
+                </svg>
+            </div>
+            <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-full text-xs font-semibold tracking-wider mb-3">
+                60 GANJI PERSONAL SCENT ARCHIVE
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+                나만의 60간지 퍼스널 향기 도감
+            </h1>
+            <p class="text-stone-300 text-sm sm:text-base font-light max-w-md mx-auto">
+                타고난 천간과 지지, 그리고 계절의 기운을 분석해<br class="hidden sm:inline"> 세상에 단 하나뿐인 조향 레시피를 처방해 드립니다.
+            </p>
+        </header>
+
+        <!-- 입력 폼 영역 -->
+        <section class="p-6 sm:p-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+                <!-- 탄생 연도 선택 -->
+                <div>
+                    <label for="birthYear" class="block text-sm font-bold text-stone-700 mb-2">
+                        탄생 연도 (Year)
+                    </label>
+                    <div class="relative">
+                        <select id="birthYear" class="w-full appearance-none bg-stone-50 border border-stone-200 text-stone-800 rounded-2xl px-4 py-3.5 pr-10 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all cursor-pointer">
+                            <!-- JS로 동적 생성 -->
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-stone-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 탄생 월 선택 -->
+                <div>
+                    <label for="birthMonth" class="block text-sm font-bold text-stone-700 mb-2">
+                        탄생 월 (Month & Season)
+                    </label>
+                    <div class="relative">
+                        <select id="birthMonth" class="w-full appearance-none bg-stone-50 border border-stone-200 text-stone-800 rounded-2xl px-4 py-3.5 pr-10 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all cursor-pointer">
+                            <option value="1">1월 (대한~입춘 · 겨울의 끝자락)</option>
+                            <option value="2">2월 (입춘~우수 · 새봄의 태동)</option>
+                            <option value="3">3월 (경칩~춘분 · 만물의 소생)</option>
+                            <option value="4">4월 (청명~곡우 · 화창한 봄날)</option>
+                            <option value="5">5월 (입하~소만 · 초여름의 싱그러움)</option>
+                            <option value="6">6월 (망종~하지 · 짙어지는 녹음)</option>
+                            <option value="7">7월 (소서~대서 · 한여름의 열정)</option>
+                            <option value="8">8월 (입추~처서 · 늦여름의 여운)</option>
+                            <option value="9">9월 (백로~추분 · 선선한 초가을)</option>
+                            <option value="10">10월 (한로~상강 · 깊어가는 단풍)</option>
+                            <option value="11">11월 (입동~소설 · 초겨울의 고요)</option>
+                            <option value="12">12월 (대설~동지 · 한겨울의 사색)</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-stone-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 분석 실행 버튼 -->
+            <button onclick="generatePersonalScent()" class="w-full bg-stone-800 hover:bg-stone-900 active:scale-[0.99] text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-stone-800/20 transition-all flex items-center justify-center gap-2 text-base sm:text-lg cursor-pointer">
+                <span>나만의 향기 프로파일 분석하기</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+
+            <!-- 결과 출력 섹션 -->
+            <div id="resultSection" class="hidden mt-10 pt-8 border-t-2 border-dashed border-stone-200">
+                
+                <!-- 1. 캐릭터 & 타이틀 카드 -->
+                <div id="heroCard" class="rounded-3xl p-6 sm:p-8 mb-6 transition-colors duration-500 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left relative overflow-hidden">
+                    <!-- 귀여운 SVG 일러스트 프레임 -->
+                    <div id="avatarContainer" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-white/90 shadow-md flex items-center justify-center flex-shrink-0 p-3 floating-avatar">
+                        <!-- SVG 동적 삽입 -->
+                    </div>
+                    
+                    <div class="z-10">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+                            <span id="ganjiBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-white/80 text-stone-800 shadow-sm">
+                                갑자년 (푸른 쥐)
+                            </span>
+                            <span id="elementBadge" class="px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                                목(木)의 기운
+                            </span>
+                        </div>
+                        <h2 id="scentTitle" class="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight mb-1">
+                            푸른 호랑이의 첫새벽
+                        </h2>
+                        <p id="scentSubtitle" class="text-sm font-medium opacity-80">
+                            #생명력 #청량한숲 #리더십아로마
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. 성격 및 계절 감각 스토리텔링 -->
+                <div class="space-y-4 mb-8">
+                    <div class="bg-stone-50 rounded-2xl p-5 sm:p-6 border border-stone-100">
+                        <h3 class="text-sm font-extrabold text-stone-800 uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            타고난 기질과 향기 스토리
+                        </h3>
+                        <p id="personalityDesc" class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                            <!-- 동적 텍스트 -->
+                        </p>
+                    </div>
+
+                    <div class="bg-stone-50 rounded-2xl p-5 sm:p-6 border border-stone-100">
+                        <h3 class="text-sm font-extrabold text-stone-800 uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            탄생 월의 계절 감각 조율
+                        </h3>
+                        <p id="seasonDesc" class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                            <!-- 동적 텍스트 -->
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. 맞춤형 조향 레시피 (총 10ml / 20방울 기준) -->
+                <div class="bg-white rounded-3xl border-2 border-stone-100 p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-stone-900">시그니처 블렌딩 레시피</h3>
+                            <p class="text-xs text-stone-500 mt-0.5">에센셜 오일 총 20방울 (10ml 공병 기준)</p>
+                        </div>
+                        <span class="px-3 py-1 bg-stone-100 text-stone-700 rounded-xl text-xs font-bold">
+                            황금 비율 배합
+                        </span>
+                    </div>
+
+                    <!-- 노트별 구성 리스트 -->
+                    <div id="recipeContainer" class="space-y-3 mb-6">
+                        <!-- JS로 동적 생성 -->
+                    </div>
+
+                    <!-- 레시피 복사 버튼 -->
+                    <button onclick="copyRecipe()" id="copyBtn" class="w-full py-3 px-4 bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        <span id="copyBtnText">나만의 조향 레시피 복사하기</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 푸터 -->
+        <footer class="bg-stone-50 px-6 py-4 text-center border-t border-stone-100">
+            <p class="text-xs text-stone-400">
+                © 2026 60 Ganji Scent Archive. 원데이 조향 클래스 및 DIY 키트 연동용 프로토타입
+            </p>
+        </footer>
+    </main>
+
+    <!-- 알림 토스트 메시지 (alert 대체) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-stone-900 text-white px-5 py-3 rounded-full text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        레시피가 클립보드에 복사되었습니다!
+    </div>
+
+    <script>
+        // 1. 10천간 & 12지지 기초 데이터
+        const STEMS = ["갑", "을", "병", "정", "무", "기", "경", "신", "임", "계"];
+        const BRANCHES = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+
+        // 천간별 오행(원소) 및 컬러, 향기 테마 매핑
+        const ELEMENT_MAP = {
+            "갑": { el: "木", colorName: "푸른", themeBg: "bg-emerald-50 border border-emerald-200", badgeBg: "bg-emerald-600 text-white", primaryHex: "#059669", lightHex: "#d1fae5" },
+            "을": { el: "木", colorName: "초록빛", themeBg: "bg-teal-50 border border-teal-200", badgeBg: "bg-teal-600 text-white", primaryHex: "#0d9488", lightHex: "#ccfbf1" },
+            "병": { el: "火", colorName: "붉은", themeBg: "bg-rose-50 border border-rose-200", badgeBg: "bg-rose-600 text-white", primaryHex: "#e11d48", lightHex: "#ffe4e6" },
+            "정": { el: "火", colorName: "노을빛", themeBg: "bg-orange-50 border border-orange-200", badgeBg: "bg-orange-600 text-white", primaryHex: "#ea580c", lightHex: "#ffedd5" },
+            "무": { el: "土", colorName: "황금", themeBg: "bg-amber-50 border border-amber-200", badgeBg: "bg-amber-600 text-white", primaryHex: "#d97706", lightHex: "#fef3c7" },
+            "기": { el: "土", colorName: "대지의", themeBg: "bg-yellow-50 border border-yellow-200", badgeBg: "bg-yellow-600 text-white", primaryHex: "#ca8a04", lightHex: "#fef9c3" },
+            "경": { el: "金", colorName: "하얀", themeBg: "bg-slate-100 border border-slate-300", badgeBg: "bg-slate-700 text-white", primaryHex: "#475569", lightHex: "#e2e8f0" },
+            "신": { el: "金", colorName: "은빛", themeBg: "bg-zinc-100 border border-zinc-300", badgeBg: "bg-zinc-700 text-white", primaryHex: "#52525b", lightHex: "#e4e4e7" },
+            "임": { el: "水", colorName: "깊은 밤의", themeBg: "bg-indigo-50 border border-indigo-200", badgeBg: "bg-indigo-600 text-white", primaryHex: "#4f46e5", lightHex: "#e0e7ff" },
+            "계": { el: "水", colorName: "맑은 샘의", themeBg: "bg-sky-50 border border-sky-200", badgeBg: "bg-sky-600 text-white", primaryHex: "#0284c7", lightHex: "#e0f2fe" }
+        };
+
+        // 오행별 핵심 향기 노트 (탑/미들/베이스)
+        const ELEMENT_NOTES = {
+            "木": {
+                elTitle: "목(木) · 성장과 생명력",
+                top: { name: "유칼립투스 & 그린티", desc: "새벽 숲의 이슬처럼 맑고 청량한 첫인상" },
+                mid: { name: "로즈마리 & 네롤리", desc: "지친 감각을 깨우는 싱그러운 허브와 꽃잎" },
+                base: { name: "시더우드", desc: "단단하게 뿌리내린 나무의 안정감" },
+                personality: "새로운 시작을 두려워하지 않는 진취적이고 생명력 넘치는 기질을 지녔습니다. 주변 사람들에게 신선한 영감과 활력을 불어넣는 당신에게는 맑은 숲속의 공기를 닮은 그린 허브 노트가 완벽한 조화를 이룹니다."
+            },
+            "火": {
+                elTitle: "화(火) · 열정과 표현력",
+                top: { name: "블러드 오렌지 & 만다린", desc: "햇살처럼 화사하고 기분 좋게 퍼지는 시트러스" },
+                mid: { name: "일랑일랑 & 다마스크 로즈", desc: "매혹적이고 따뜻한 감성을 전하는 플로럴" },
+                base: { name: "앰버 & 핑크페퍼", desc: "은은한 온기와 여운을 남기는 스파이시 우드" },
+                personality: "따뜻한 태양처럼 주변을 밝히고 감정을 솔직하게 표현하는 매력이 있습니다. 넘치는 에너지와 창의성을 더욱 돋보이게 하면서도, 내면의 열기를 우아하게 다듬어주는 시트러스 플로럴 향이 잘 어울립니다."
+            },
+            "土": {
+                elTitle: "토(土) · 포용과 균형",
+                top: { name: "베르가못 & 무화과", desc: "부드럽고 달콤하게 감싸안는 자연의 첫 향" },
+                mid: { name: "아이리스 & 캐모마일", desc: "마음의 평온을 가져다주는 포근한 파우더리 플로럴" },
+                base: { name: "샌달우드 & 베티버", desc: "너른 대지처럼 묵직하고 신뢰감을 주는 잔향" },
+                personality: "넓은 대지처럼 타인을 포용하고 중심을 잡아주는 든든한 성품을 가졌습니다. 현실적이고 신중한 당신의 내면에 깊은 휴식과 안정감을 선물하는 포근한 우디와 흙내음 계열의 향을 추천합니다."
+            },
+            "金": {
+                elTitle: "금(金) · 결단과 순수함",
+                top: { name: "페퍼민트 & 레몬 버베나", desc: "보석처럼 투명하고 깔끔하게 정돈되는 청량감" },
+                mid: { name: "잉글리쉬 라벤더 & 화이트 티", desc: "군더더기 없이 세련되고 차분한 아로마" },
+                base: { name: "화이트 머스크 & 프랑킨센스", desc: "맑고 고결한 여운을 남기는 클린 노트" },
+                personality: "명확한 주관을 가지고 일과 삶을 깔끔하게 정돈하는 단단한 내면의 소유자입니다. 복잡한 생각을 비워내고 집중력과 평정심을 높여주는 투명하고 세련된 아로마틱 클린 노트가 이상적입니다."
+            },
+            "水": {
+                elTitle: "수(水) · 지혜와 유연함",
+                top: { name: "그레이프프루트 & 씨솔트", desc: "시원한 파도처럼 감각을 일깨우는 마린 시트러스" },
+                mid: { name: "클라리세이지 & 자스민", desc: "깊은 밤의 사색을 돕는 신비롭고 유연한 향조" },
+                base: { name: "파출리 & 오크모스", desc: "깊은 바다 밑바닥처럼 차분하게 가라앉는 잔향" },
+                personality: "물처럼 어떤 환경에서도 유연하게 스며드는 지혜와 깊은 통찰력을 지녔습니다. 풍부한 감수성과 직관력을 어루만져 주며, 신비로운 분위기를 연출하는 아쿠아틱 우디 향이 당신의 매력을 극대화합니다."
+            }
+        };
+
+        // 12지지 동물 데이터 및 귀여운 커스텀 SVG 생성기
+        const ANIMAL_MAP = {
+            "자": { name: "쥐", titleSuffix: "지혜로운 쥐의 속삭임", tags: "#영리함 #섬세한직관 #미드나잇아로마", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="28" cy="32" r="16" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="72" cy="32" r="16" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="50" cy="56" r="26" fill="#fff" stroke="${c1}" stroke-width="3"/><circle cx="41" cy="52" r="3.5" fill="#2d3436"/><circle cx="59" cy="52" r="3.5" fill="#2d3436"/><ellipse cx="50" cy="61" rx="4" ry="3" fill="${c1}"/><path d="M45 67 Q50 72 55 67" fill="none" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+            "축": { name: "소", titleSuffix: "우직한 소의 평원", tags: "#성실함 #포근한안식 #어시우디", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M25 35 Q15 20 30 22" fill="none" stroke="${c1}" stroke-width="5" stroke-linecap="round"/><path d="M75 35 Q85 20 70 22" fill="none" stroke="${c1}" stroke-width="5" stroke-linecap="round"/><rect x="24" y="30" width="52" height="46" rx="22" fill="#fff" stroke="${c1}" stroke-width="3"/><ellipse cx="50" cy="63" rx="16" ry="11" fill="${c2}"/><circle cx="40" cy="46" r="3.5" fill="#2d3436"/><circle cx="60" cy="46" r="3.5" fill="#2d3436"/><circle cx="45" cy="63" r="2" fill="${c1}"/><circle cx="55" cy="63" r="2" fill="${c1}"/></svg>` },
+            "인": { name: "호랑이", titleSuffix: "호랑이의 첫새벽", tags: "#용맹함 #생기발랄 #프레시허브", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="28" cy="30" r="11" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="72" cy="30" r="11" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="50" cy="54" r="28" fill="${c2}" stroke="${c1}" stroke-width="3"/><path d="M50 26 V36 M43 29 V35 M57 29 V35" stroke="${c1}" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="50" r="3.5" fill="#2d3436"/><circle cx="60" cy="50" r="3.5" fill="#2d3436"/><ellipse cx="50" cy="58" rx="5" ry="3.5" fill="#2d3436"/><path d="M44 64 Q50 69 56 64" fill="none" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+            "묘": { name: "토끼", titleSuffix: "토끼의 꽃밭 산책", tags: "#다정함 #예술적감성 #스위트플로럴", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><ellipse cx="38" cy="28" rx="8" ry="20" fill="#fff" stroke="${c1}" stroke-width="3"/><ellipse cx="62" cy="28" rx="8" ry="20" fill="#fff" stroke="${c1}" stroke-width="3"/><ellipse cx="38" cy="28" rx="4" ry="13" fill="${c2}"/><ellipse cx="62" cy="28" rx="4" ry="13" fill="${c2}"/><circle cx="50" cy="60" r="24" fill="#fff" stroke="${c1}" stroke-width="3"/><circle cx="41" cy="56" r="3.5" fill="#2d3436"/><circle cx="59" cy="56" r="3.5" fill="#2d3436"/><circle cx="50" cy="63" r="3" fill="${c1}"/></svg>` },
+            "진": { name: "용", titleSuffix: "용의 구름 위 비행", tags: "#비상하는에너지 #신비로움 #스파이시시트러스", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M35 30 L28 16 M65 30 L72 16" stroke="${c1}" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="55" r="26" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="40" cy="51" r="3.5" fill="#2d3436"/><circle cx="60" cy="51" r="3.5" fill="#2d3436"/><path d="M42 64 Q50 70 58 64" fill="none" stroke="${c1}" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="58" r="4" fill="#fff" opacity="0.6"/><circle cx="66" cy="58" r="4" fill="#fff" opacity="0.6"/></svg>` },
+            "사": { name: "뱀", titleSuffix: "뱀의 비밀 정원", tags: "#직관력 #우아한매력 #벨벳플로럴", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><ellipse cx="50" cy="54" rx="28" ry="23" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="40" cy="50" r="3.5" fill="#2d3436"/><circle cx="60" cy="50" r="3.5" fill="#2d3436"/><path d="M50 64 V72 L47 75 M50 72 L53 75" fill="none" stroke="${c1}" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+            "오": { name: "말", titleSuffix: "말의 초원 질주", tags: "#자유로움 #열정적에너지 #선샤인시트러스", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M32 34 L26 18 L40 28 Z" fill="${c1}"/><path d="M68 34 L74 18 L60 28 Z" fill="${c1}"/><rect x="30" y="28" width="40" height="50" rx="20" fill="#fff" stroke="${c1}" stroke-width="3"/><rect x="34" y="54" width="32" height="22" rx="11" fill="${c2}"/><circle cx="41" cy="44" r="3.5" fill="#2d3436"/><circle cx="59" cy="44" r="3.5" fill="#2d3436"/></svg>` },
+            "미": { name: "양", titleSuffix: "양의 몽글몽글 낮잠", tags: "#온화함 #평화로운휴식 #코튼머스크", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="52" r="28" fill="${c2}" stroke="${c1}" stroke-width="3" stroke-dasharray="8 4"/><circle cx="50" cy="55" r="20" fill="#fff" stroke="${c1}" stroke-width="2.5"/><circle cx="42" cy="52" r="3" fill="#2d3436"/><circle cx="58" cy="52" r="3" fill="#2d3436"/><path d="M46 61 Q50 65 54 61" fill="none" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/></svg>` },
+            "신": { name: "원숭이", titleSuffix: "원숭이의 숲속 모험", tags: "#재치만점 #호기심 #트로피컬우드", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="22" cy="52" r="11" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="78" cy="52" r="11" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="50" cy="52" r="25" fill="${c2}" stroke="${c1}" stroke-width="3"/><ellipse cx="50" cy="58" rx="17" ry="13" fill="#fff"/><circle cx="42" cy="47" r="3.5" fill="#2d3436"/><circle cx="58" cy="47" r="3.5" fill="#2d3436"/><path d="M44 61 Q50 66 56 61" fill="none" stroke="#2d3436" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+            "유": { name: "닭", titleSuffix: "새벽을 여는 깃털", tags: "#부지런함 #명쾌한감각 #모닝브리즈", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><path d="M42 26 Q50 14 58 26" fill="${c1}"/><circle cx="50" cy="54" r="25" fill="#fff" stroke="${c1}" stroke-width="3"/><circle cx="41" cy="50" r="3.5" fill="#2d3436"/><circle cx="59" cy="50" r="3.5" fill="#2d3436"/><polygon points="45,57 55,57 50,65" fill="${c2}" stroke="${c1}" stroke-width="2"/></svg>` },
+            "술": { name: "강아지", titleSuffix: "강아지의 햇살 산책", tags: "#충직함 #따뜻한위로 #소프트우디", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><ellipse cx="26" cy="46" rx="9" ry="18" transform="rotate(15 26 46)" fill="${c2}" stroke="${c1}" stroke-width="3"/><ellipse cx="74" cy="46" rx="9" ry="18" transform="rotate(-15 74 46)" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="50" cy="54" r="24" fill="#fff" stroke="${c1}" stroke-width="3"/><circle cx="41" cy="50" r="3.5" fill="#2d3436"/><circle cx="59" cy="50" r="3.5" fill="#2d3436"/><ellipse cx="50" cy="58" rx="4.5" ry="3.5" fill="#2d3436"/></svg>` },
+            "해": { name: "돼지", titleSuffix: "돼지의 풍요로운 과수원", tags: "#행운가득 #낙천적에너지 #스위트프루티", svg: (c1, c2) => `<svg viewBox="0 0 100 100" class="w-full h-full"><polygon points="26,38 34,22 44,32" fill="${c2}" stroke="${c1}" stroke-width="3"/><polygon points="74,38 66,22 56,32" fill="${c2}" stroke="${c1}" stroke-width="3"/><circle cx="50" cy="54" r="26" fill="${c2}" stroke="${c1}" stroke-width="3"/><ellipse cx="50" cy="59" rx="11" ry="8" fill="#fff" stroke="${c1}" stroke-width="2.5"/><circle cx="40" cy="47" r="3.5" fill="#2d3436"/><circle cx="60" cy="47" r="3.5" fill="#2d3436"/><circle cx="47" cy="59" r="2" fill="${c1}"/><circle cx="53" cy="59" r="2" fill="${c1}"/></svg>` }
+        };
+
+        // 12개월 계절 감각 보정 데이터 (레시피 밸런싱 및 스토리 부여)
+        const MONTH_SEASON_MAP = {
+            1: { season: "한겨울의 끝자락", note: "바닐라 & 벤조인", drops: 2, desc: "차가운 겨울 바람 속에서 봄을 기다리는 1월생에게는, 내면의 온기를 지켜주고 포근하게 감싸안는 따뜻한 발삼과 바닐라 노트를 더해 포근함을 완성했습니다." },
+            2: { season: "새봄의 태동", note: "레몬그라스 & 버베나", drops: 2, desc: "얼어붙은 땅을 녹이고 새싹이 움트는 2월생에게는, 기분 좋은 긴장감과 상쾌한 시작을 알리는 싱그러운 시트러스 허브 노트를 추가해 생동감을 높였습니다." },
+            3: { season: "만물이 소생하는 봄", note: "체리블라썸 & 피오니", drops: 2, desc: "화사한 봄꽃이 피어나는 3월생에게는, 부드럽고 설레는 봄바람의 감성을 담은 은은한 플로럴 노트를 더해 화사한 매력을 극대화했습니다." },
+            4: { season: "화창한 봄의 절정", note: "일랑일랑 & 스윗피", drops: 2, desc: "따사로운 햇살과 꽃향기가 가득한 4월생에게는, 다정하고 풍성한 감성을 채워주는 달콤한 플로럴 노트를 블렌딩하여 조화로운 균형을 맞췄습니다." },
+            5: { season: "초여름의 싱그러움", note: "갈바넘 & 바질", drops: 2, desc: "초록빛 잎사귀가 무성해지는 5월생에게는, 풋풋하고 청량한 자연의 에너지를 담은 그린 보태니컬 노트를 더해 맑고 깨끗한 인상을 부여했습니다." },
+            6: { season: "짙어지는 녹음", note: "사이프러스 & 주니퍼베리", drops: 2, desc: "여름의 문턱에서 깊은 숲을 이루는 6월생에게는, 습도를 낮추고 머리를 맑게 해주는 시원한 침엽수림의 우디 노트를 가미했습니다." },
+            7: { season: "한여름의 열정", note: "페퍼민트 & 유자", drops: 2, desc: "뜨거운 태양 아래 가장 역동적인 에너지를 품은 7월생에게는, 열기를 식혀주고 청량한 쿨링감을 선사하는 시트러스 민트 노트로 밸런스를 잡았습니다." },
+            8: { season: "늦여름의 여운", note: "무화과 잎 & 코코넛", drops: 2, desc: "여름의 열기가 서서히 무르익는 8월생에게는, 이국적이면서도 부드러운 여운을 남기는 프루티 우디 노트를 더해 깊이 있는 분위기를 연출했습니다." },
+            9: { season: "선선한 초가을", note: "얼그레이 & 카다멈", drops: 2, desc: "높고 푸른 하늘과 선선한 바람이 부는 9월생에게는, 차분한 사색과 지적이고 세련된 감각을 일깨우는 티(Tea)와 스파이시 노트를 조화시켰습니다." },
+            10: { season: "깊어가는 단풍", note: "샌달우드 & 히노끼", drops: 2, desc: "결실의 계절이자 고즈넉한 정취가 흐르는 10월생에게는, 마음을 차분하게 가라앉히고 깊은 울림을 주는 고요한 사찰의 나무 향을 더했습니다." },
+            11: { season: "초겨울의 고요", note: "프랑킨센스 & 몰약", drops: 2, desc: "첫눈을 기다리며 내면을 단단히 다지는 11월생에게는, 신비롭고 차분한 명상의 시간을 선사하는 고귀한 레진(수지) 노트를 블렌딩했습니다." },
+            12: { season: "한겨울의 사색", note: "시나몬 바크 & 앰버", drops: 2, desc: "한 해를 마무리하며 따뜻한 불빛을 밝히는 12월생에게는, 포근하고 아늑한 연말의 온기를 담은 스파이시 앰버 노트로 완벽한 마무리를 더했습니다." }
+        };
+
+        let currentRecipeText = "";
+
+        // 초기화: 연도 드롭다운 채우기 (1940 ~ 2026)
+        window.addEventListener('DOMContentLoaded', () => {
+            const yearSelect = document.getElementById('birthYear');
+            for (let y = 1940; y <= 2026; y++) {
+                const option = document.createElement('option');
+                option.value = y;
+                const stem = STEMS[(y - 4) % 10];
+                const branch = BRANCHES[(y - 4) % 12];
+                const animal = ANIMAL_MAP[branch].name;
+                option.textContent = `${y}년 (${stem}${branch}년 · ${ELEMENT_MAP[stem].colorName} ${animal})`;
+                if (y === 1995) option.selected = true; // 기본 선택값
+                yearSelect.appendChild(option);
+            }
+        });
+
+        // 메인 분석 및 UI 렌더링 함수
+        function generatePersonalScent() {
+            const year = parseInt(document.getElementById('birthYear').value);
+            const month = parseInt(document.getElementById('birthMonth').value);
+
+            // 60간지 계산 (서기 4년 = 갑자년 기준)
+            const stemIndex = (year - 4) % 10;
+            const branchIndex = (year - 4) % 12;
+            const stem = STEMS[stemIndex];
+            const branch = BRANCHES[branchIndex];
+            const ganji = stem + branch;
+
+            const elInfo = ELEMENT_MAP[stem];
+            const noteInfo = ELEMENT_NOTES[elInfo.el];
+            const animalInfo = ANIMAL_MAP[branch];
+            const seasonInfo = MONTH_SEASON_MAP[month];
+
+            // 타이틀 및 배지 업데이트
+            const fullTitle = `${elInfo.colorName} ${animalInfo.titleSuffix}`;
+            document.getElementById('ganjiBadge').textContent = `${ganji}년생 · ${month}월의 기운`;
+            
+            const elBadge = document.getElementById('elementBadge');
+            elBadge.textContent = noteInfo.elTitle;
+            elBadge.className = `px-3 py-1 rounded-full text-xs font-bold shadow-sm ${elInfo.badgeBg}`;
+
+            document.getElementById('scentTitle').textContent = fullTitle;
+            document.getElementById('scentSubtitle').textContent = `${animalInfo.tags} #${seasonInfo.season.replace(/\s/g, '')}`;
+
+            // 히어로 카드 배경색 및 SVG 아바타 렌더링
+            const heroCard = document.getElementById('heroCard');
+            heroCard.className = `rounded-3xl p-6 sm:p-8 mb-6 transition-colors duration-500 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left relative overflow-hidden ${elInfo.themeBg}`;
+            document.getElementById('avatarContainer').innerHTML = animalInfo.svg(elInfo.primaryHex, elInfo.lightHex);
+
+            // 스토리텔링 텍스트 업데이트
+            document.getElementById('personalityDesc').textContent = noteInfo.personality;
+            document.getElementById('seasonDesc').textContent = seasonInfo.desc;
+
+            // 4단계 조향 레시피 구성 (총 20방울 = 10ml 기준)
+            const recipeItems = [
+                { role: "TOP NOTE", name: noteInfo.top.name, desc: noteInfo.top.desc, drops: 6, color: "bg-amber-100 text-amber-800" },
+                { role: "MIDDLE NOTE", name: noteInfo.mid.name, desc: noteInfo.mid.desc, drops: 8, color: "bg-rose-100 text-rose-800" },
+                { role: "BASE NOTE", name: noteInfo.base.name, desc: noteInfo.base.desc, drops: 4, color: "bg-stone-200 text-stone-800" },
+                { role: "SEASON ACCENT", name: seasonInfo.note, desc: `${month}월(${seasonInfo.season})의 감각을 완성하는 시그니처 터치`, drops: seasonInfo.drops, color: "bg-emerald-100 text-emerald-800" }
+            ];
+
+            const recipeContainer = document.getElementById('recipeContainer');
+            recipeContainer.innerHTML = '';
+
+            let copyLines = [`[60간지 퍼스널 센트 레시피]`, `▶ 향기 이름: ${fullTitle} (${year}년 ${month}월 / ${ganji}년)`, `----------------------------------------`];
+
+            recipeItems.forEach(item => {
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between p-3.5 rounded-2xl bg-stone-50 border border-stone-100 hover:border-stone-200 transition-colors";
+                row.innerHTML = `
+                    <div class="pr-3">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md tracking-wider ${item.color}">${item.role}</span>
+                            <span class="font-bold text-stone-800 text-sm sm:text-base">${item.name}</span>
+                        </div>
+                        <p class="text-xs text-stone-500">${item.desc}</p>
+                    </div>
+                    <div class="flex-shrink-0 text-right">
+                        <span class="inline-block bg-white border border-stone-200 text-stone-900 font-black px-3 py-1.5 rounded-xl text-sm shadow-sm">
+                            ${item.drops}방울
+                        </span>
+                    </div>
+                `;
+                recipeContainer.appendChild(row);
+                copyLines.push(`• ${item.role}: ${item.name} (${item.drops}방울)`);
+            });
+
+            copyLines.push(`----------------------------------------`, `* 에센셜 오일 총 20방울 (10ml 공병 기준)`);
+            currentRecipeText = copyLines.join('\n');
+
+            // 결과 섹션 표시 및 스크롤 이동
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.remove('hidden');
+            resultSection.classList.remove('fade-in');
+            void resultSection.offsetWidth; // 리플로우 트리거
+            resultSection.classList.add('fade-in');
+            
+            setTimeout(() => {
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // 클립보드 복사 기능 (iFrame 호환 execCommand 사용)
+        function copyRecipe() {
+            if (!currentRecipeText) return;
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = currentRecipeText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("나만의 조향 레시피가 클립보드에 복사되었습니다!");
+            } catch (err) {
+                showToast("복사에 실패했습니다. 화면을 캡처해 주세요.");
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
